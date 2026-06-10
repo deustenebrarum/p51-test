@@ -1,0 +1,16 @@
+.Counter {
+  display: block;
+  padding: 0.5em 1em;
+  background-color: #4b104de4;
+  color: #fff;
+  border: none;
+}
+
+.Counter:hover {
+  background-color: #370b39e4;
+  cursor: pointer;
+}
+
+.Counter_flashed {
+    background-color: #d49bd7e4;
+}
