@@ -20,7 +20,7 @@ const useDataLoading = (url) => {
     return () => {
       abortController.abort();
     };
-  }, []);
+  }, [url]);
 
   return { data, error, isLoading };
 };

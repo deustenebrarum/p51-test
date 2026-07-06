@@ -1,5 +1,5 @@
 const TOAST_TAG = "app-toast";
-const DEFAULT_DURATION = 3000;
+const DEFAULT_DURATION = 82000;
 
 const variantColors = {
   info: "#2563eb",

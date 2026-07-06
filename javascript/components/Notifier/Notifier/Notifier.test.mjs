@@ -48,7 +48,9 @@ class TestHTMLElement {
 
   remove() {
     if (!this.parentNode) return;
-    this.parentNode.children = this.parentNode.children.filter((child) => child !== this);
+    this.parentNode.children = this.parentNode.children.filter(
+      (child) => child !== this,
+    );
     this.parentNode = null;
   }
 }
