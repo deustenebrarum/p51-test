@@ -210,16 +210,17 @@ SELECT c.employee_id, animals_count * 1000 AS payment FROM cleanings c
   INNER JOIN count_by_voliere cbv ON c.voliere_id = cbv.voliere_id 
   WHERE last_date = date;
 
-WITH  count_clianings_year AS   (
+WITH count_clianings_year AS   (
     SELECT animals.id,
         COUNT(1) cleanings_count FROM cleanings
         INNER JOIN animals ON cleanings.voliere_id = animals.voliere_id
         WHERE EXTRACT(YEAR FROM CURRENT_DATE) = EXTRACT(YEAR FROM cleanings.date) 
         GROUP BY animals.id
 ),
-    count_feedings_year AS (
-        SELECT animal_id,  COUNT(1) feedings_count FROM feedings
-        WHERE EXTRACT(YEAR FROM CURRENT_DATE) = EXTRACT(YEAR FROM date) 
-        GROUP BY animal_id) 
-SELECT "name", cleanings_count, feedings_count FROM animals LEFT JOIN count_clianings_year  ccy ON animals.id = ccy.id 
+count_feedings_year AS (
+    SELECT animal_id,  COUNT(1) feedings_count FROM feedings
+    WHERE EXTRACT(YEAR FROM CURRENT_DATE) = EXTRACT(YEAR FROM date) 
+    GROUP BY animal_id) 
+SELECT "name", cleanings_count, feedings_count FROM animals
+LEFT JOIN count_clianings_year  ccy ON animals.id = ccy.id 
 LEFT JOIN count_feedings_year cfy ON animals.id = cfy.animal_id;
